@@ -23,6 +23,8 @@ p{margin:0 0 1em}
 /* top bar */
 .mast{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mk{position:relative;display:grid;place-items:center;flex:none}.mk svg{position:absolute;inset:0;width:100%;height:100%}.mk b{position:relative;font-family:var(--display);font-weight:500;letter-spacing:.02em;line-height:1}
 .wm{display:flex;flex-direction:column;text-decoration:none;font:500 19px/1 var(--display);letter-spacing:-.01em;color:var(--navy)}
 .wm span{font:500 10px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--goldtext);margin-top:5px}
 .mast a.ct{font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid var(--navy);padding:9px 14px;white-space:nowrap}
@@ -123,7 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 @media(max-width:520px){body{font-size:18px}.wm{font-size:17px}.mast a.ct{padding:8px 10px;letter-spacing:.1em}}
 </style></head><body id="top">
 
-<header class="mast"><div class="wrap"><a class="wm" href="#top">David H. Collier<span>Photographer</span></a><a class="ct" href="mailto:dcollierphoto@gmail.com">Contact</a></div></header>
+<header class="mast"><div class="wrap"><a class="lg" href="#top" aria-label="David H. Collier, Photography and Design"><span class="mk" style="width:40px;height:40px"><svg aria-hidden="true" viewBox="0 0 104 104"><g fill="none" stroke="#C9A15E" stroke-width="5"><path d="M3 26V3h23"/><path d="M78 3h23v23"/><path d="M101 78v23H78"/><path d="M26 101H3V78"/></g></svg><b style="color:#262F42;font-size:13px">DHC</b></span><span class="wm">David H. Collier<span>Photography &amp; Design</span></span></a><a class="ct" href="mailto:dcollierphoto@gmail.com">Contact</a></div></header>
 
 <main>
 <div class="wrap">
@@ -252,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </div></section>
 </main>
 
-<footer><div class="wrap"><span class="wm">David H. Collier<span>Photographer</span></span><span>Auburn, California · <a href="mailto:dcollierphoto@gmail.com">dcollierphoto@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span class="lg"><span class="mk" style="width:48px;height:48px"><svg aria-hidden="true" viewBox="0 0 104 104"><g fill="none" stroke="#C9A15E" stroke-width="5"><path d="M3 26V3h23"/><path d="M78 3h23v23"/><path d="M101 78v23H78"/><path d="M26 101H3V78"/></g></svg><b style="color:#262F42;font-size:16px">DHC</b></span><span class="wm">David H. Collier<span>Photography &amp; Design</span></span></span><span>Auburn, California · <a href="mailto:dcollierphoto@gmail.com">dcollierphoto@gmail.com</a></span></div></footer>
 
 <script>
 (function(){
