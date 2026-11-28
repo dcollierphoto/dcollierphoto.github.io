@@ -84,6 +84,16 @@ p{margin:0 0 1em}
 @media(min-width:860px){.wine .g{grid-template-columns:repeat(3,1fr)}}
 .wine .g img{width:100%;aspect-ratio:1/1;object-fit:cover}
 
+/* locked section */
+.lock{max-width:560px;margin:36px auto 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;text-align:center}
+.lk-t{font:500 13px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+.lk-s{font:400 16px/1.5 var(--sans);color:#5E594F;margin:0 0 18px}
+.lk-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lock input{font:400 16px var(--sans);padding:12px 14px;border:1px solid #BDB6A8;border-radius:4px;min-width:0;flex:1 1 200px;max-width:280px}
+.lock button{font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:12px 22px;cursor:pointer;min-height:44px}
+.lk-e{font:400 14px var(--sans);color:#A33;margin:12px 0 0;min-height:1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ba img{display:block}
 /* four-step flow */
 .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,24px);margin-top:clamp(36px,5vw,56px)}
 @media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
@@ -151,18 +161,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
  <div class="kick">01 · Retouching</div>
  <h2>The cover, finished before the shoot.</h2>
  <p class="lead" style="margin-top:18px">For the latest Visit Napa Valley cover, I built the final image from scouting photographs first, retouching the scene and compositing in models so the team could approve the exact cover in advance. On the day, we photographed real talent to match it.</p>
- <div class="ba reveal" id="ba" style="--x:50%" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-  <div class="layer ph after">Final cover<br>coming soon</div>
-  <div class="layer ph before">Mockup built from scouting images<br>coming soon</div>
-  <div class="bar"><div class="knob">↔</div></div>
-  <span class="tag l">Mockup</span><span class="tag r">Final</span>
- </div>
- <p class="cap" style="text-align:center">Drag the line to compare the pre-shoot mockup with the published cover.</p>
- <div class="flow reveal">
-  <figure><div class="ph">Scouting photo</div><figcaption><b>1 · Scout</b>The location, light and angle, photographed weeks ahead.</figcaption></figure>
-  <figure><div class="ph">Mockup cover</div><figcaption><b>2 · Mockup</b>The cover built from scouting images, retouched, with models composited in.</figcaption></figure>
-  <figure><div class="ph">On set</div><figcaption><b>3 · Shoot</b>On set with art director Haines Wilkerson, matching the mockup with real talent.</figcaption></figure>
-  <figure><div class="ph">Final cover</div><figcaption><b>4 · Final</b>Selected, retouched and delivered for print.</figcaption></figure>
+ <div id="napa-slot">
+  <form class="lock" id="lock">
+   <p class="lk-t">Private until the cover is released</p>
+   <p class="lk-s">This new Visit Napa Valley cover hasn't been revealed yet. Enter the password to see the before and after.</p>
+   <div class="lk-row"><label for="pw" class="sr">Password</label><input id="pw" type="password" autocomplete="off" placeholder="Password"><button type="submit">View</button></div>
+   <p class="lk-e" id="lkerr" role="alert"></p>
+  </form>
  </div>
 </div></section>
 
@@ -258,12 +263,25 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <script>
 (function(){
- const ba=document.getElementById('ba');let drag=false;
+ function initBA(){const ba=document.getElementById('ba');if(!ba)return;let drag=false;
  function set(cx){const r=ba.getBoundingClientRect();let p=Math.max(0,Math.min(100,(cx-r.left)/r.width*100));ba.style.setProperty('--x',p+'%');ba.setAttribute('aria-valuenow',Math.round(p));}
  ba.addEventListener('pointerdown',e=>{drag=true;set(e.clientX);});
  window.addEventListener('pointermove',e=>{if(drag)set(e.clientX);});
  window.addEventListener('pointerup',()=>drag=false);
- ba.addEventListener('keydown',e=>{const v=+ba.getAttribute('aria-valuenow');const n=e.key==='ArrowLeft'?v-5:e.key==='ArrowRight'?v+5:null;if(n===null)return;const r=ba.getBoundingClientRect();set(r.left+r.width*Math.max(0,Math.min(100,n))/100);e.preventDefault();});
+ ba.addEventListener('keydown',e=>{const v=+ba.getAttribute('aria-valuenow');const n=e.key==='ArrowLeft'?v-5:e.key==='ArrowRight'?v+5:null;if(n===null)return;const r=ba.getBoundingClientRect();set(r.left+r.width*Math.max(0,Math.min(100,n))/100);e.preventDefault();});}
+ // private Napa section: decrypted in the browser with the password (AES-GCM, PBKDF2-SHA256)
+ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ async function unlock(pw){const d=await (await fetch('napa.enc.json',{cache:'no-store'})).json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct)));
+  document.getElementById('napa-slot').innerHTML=html;initBA();try{sessionStorage.setItem('napapw',pw)}catch(e){}}
+ const form=document.getElementById('lock');
+ if(form){form.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('lkerr');err.textContent='Checking…';
+  try{await unlock(document.getElementById('pw').value.trim());}catch(x){err.textContent='That password didn\'t work.';}});
+  let saved=null;const m=location.hash.match(/(?:^#|&)pw=([^&]+)/);if(m)saved=decodeURIComponent(m[1]);
+  if(!saved){try{saved=sessionStorage.getItem('napapw')}catch(e){}}
+  if(saved){unlock(saved).catch(()=>{});}}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 })();
