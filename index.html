@@ -97,6 +97,17 @@ p{margin:0 0 1em}
 .ba,.ba *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dl{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase}
 .dl:hover{background:var(--navy);color:var(--paper)}
+/* how I work */
+.ccc{display:grid;gap:clamp(22px,3vw,40px);margin-top:36px}
+@media(min-width:860px){.ccc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccc>div{border-top:2px solid var(--gold);padding-top:16px}
+.ccc b{display:block;font:500 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.ccc p{font:400 17px/1.5 var(--serif);margin:8px 0 10px;color:#38352D}
+.ccc ul{list-style:none;padding:0;margin:0;font:400 15px/1.5 var(--sans);color:#38352D}
+.ccc li{padding:6px 0;border-bottom:1px solid var(--line)}
+.about{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:860px){.about{grid-template-columns:1.1fr 1fr}}
+.about figure{margin:0}.about img{width:100%;border-radius:4px}
 /* four-step flow */
 .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,24px);margin-top:clamp(36px,5vw,56px)}
 @media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
@@ -160,6 +171,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </div>
 
 <!-- RETOUCHING: replace each .ph placeholder with an <img> when the Napa cover files arrive (scout, mockup, on set, final) -->
+<section id="how"><div class="wrap">
+ <div class="kick">How I work</div>
+ <h2>Built around photography.</h2>
+ <p class="lead" style="margin-top:18px">I work with brands, agencies and destinations to bring ideas to life through photography. From scouting and planning through the shoot, retouching and compositing, I handle the whole image-making process, and I do my best work as part of a team.</p>
+ <div class="ccc reveal">
+  <div><b>01 · Concept</b><p>Work out the picture before we make it.</p><ul><li>Scouting, by map and on foot</li><li>Sun and light planning</li><li>Mockups of the finished picture, so everyone sees it first</li><li>Production planning and art direction</li></ul></div>
+  <div><b>02 · Capture</b><p>The heart of the work.</p><ul><li>Product, food and wine</li><li>Lifestyle and hospitality</li><li>Travel and tourism</li><li>Aerial</li></ul></div>
+  <div><b>03 · Create</b><p>Take the picture where it needs to go.</p><ul><li>Advanced retouching and compositing</li><li>AI-assisted finishing</li><li>Labels, packaging and 3D previews</li><li>Final image craft</li></ul></div>
+ </div>
+</div></section>
+
 <section id="retouching"><div class="wrap">
  <div class="kick">01 · Retouching</div>
  <h2>The cover, finished before the shoot.</h2>
@@ -235,6 +257,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
  <div class="napa reveal">
   <div><h3>Visit Napa Valley covers</h3><p>Since 2022 I've shot the cover of the annual Visit Napa Valley visitor guide with Wanderlust Content Studio, five covers so far. For each one I scouted the location and handled the final retouching. The two most recent are shown here.</p></div>
   <div class="pair"><img src="img/57e19c6940b6deb37f0e7c60d599ec50.jpg" alt="2025 Visit Napa Valley cover" loading="lazy"><img src="img/a7c81d39c653721351b547a56ca44879.jpg" alt="2026 Visit Napa Valley cover" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <div class="about reveal">
+  <figure><img src="img/helicopter-self-portrait.jpg" width="2040" height="1360" alt="Black and white self-portrait of David in a helicopter, wearing a headset" loading="lazy"><figcaption class="cap">Self-portrait, in a helicopter on a shoot.</figcaption></figure>
+  <div>
+   <div class="kick">About</div>
+   <h2>David H. Collier</h2>
+   <p class="lead" style="margin-top:18px">I've been making pictures since 1998 and doing it for clients since 2004, from Auburn, in the Sierra foothills. The part I've always loved most is watching an image come together, from the first scout to the final retouch. I'm happiest working closely with a team that trusts me with the whole picture.</p>
+  </div>
  </div>
 </div></section>
 
