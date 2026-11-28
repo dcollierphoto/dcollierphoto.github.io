@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>David H. Collier · Commercial Photographer and Retoucher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+:root{--paper:#F6F3EE;--ink:#1E1C17;--navy:#262F42;--gold:#C9A15E;--goldtext:#9A7737;--muted:#7A756C;--line:rgba(30,28,23,.12);--serif:Newsreader,Georgia,serif;--display:Jost,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.kick{font:500 12px/1.2 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--goldtext);margin:0 0 14px}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;margin:0;color:var(--navy)}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08}
+section{padding:clamp(56px,9vw,112px) 0;border-top:1px solid var(--line)}
+p{margin:0 0 1em}
+.lead{font-size:clamp(19px,1.9vw,22px);max-width:36em}
+.cap{font:400 14px/1.45 var(--sans);color:var(--muted);margin-top:10px}
+
+/* top bar */
+.mast{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.wm{display:flex;flex-direction:column;text-decoration:none;font:500 19px/1 var(--display);letter-spacing:-.01em;color:var(--navy)}
+.wm span{font:500 10px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--goldtext);margin-top:5px}
+.mast a.ct{font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid var(--navy);padding:9px 14px;white-space:nowrap}
+.mast a.ct:hover{background:var(--navy);color:var(--paper)}
+
+/* opening */
+.open{display:grid;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,96px)}
+@media(min-width:900px){.open{grid-template-columns:1.1fr .9fr}}
+.open h1{font-size:clamp(44px,7vw,92px);line-height:.95}
+.open .rl{font:500 15px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext);margin:16px 0 26px}
+.open figure{margin:0}.open figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.contact{font:400 15px/1.8 var(--sans);margin-top:26px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--gold)}
+
+/* numbers row */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+@media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums b{display:block;font:500 clamp(30px,3.4vw,42px)/1 var(--display);color:var(--navy)}
+.nums span{font:400 13px/1.35 var(--sans);color:var(--muted)}
+
+/* before / after */
+.ba{position:relative;aspect-ratio:4/5;max-width:760px;margin:36px auto 0;overflow:hidden;background:#D9D3C8;border-radius:4px;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba>.layer{position:absolute;inset:0}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ba .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 16px var(--sans);color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba .tag{position:absolute;top:14px;font:600 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+.ph{display:grid;place-items:center;text-align:center;font:500 15px/1.5 var(--sans);color:var(--muted);padding:24px}
+.ph.after{background:#CFC8BB}.ph.before{background:#E6E1D8}
+.steps{display:grid;gap:14px;margin-top:28px;font:400 16px/1.5 var(--sans)}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps div{border-top:2px solid var(--gold);padding-top:12px}
+.steps b{display:block;font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+
+/* image grids */
+.covers{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,28px);margin-top:36px}
+@media(min-width:800px){.covers{grid-template-columns:repeat(4,1fr)}}
+.covers img{width:100%;aspect-ratio:1024/1340;object-fit:cover;box-shadow:0 10px 26px rgba(30,28,23,.18)}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:36px}
+@media(min-width:700px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.grid3 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split{display:grid;gap:clamp(24px,4vw,56px);align-items:start;margin-top:48px}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+.split p{font-size:18px}
+.tile{background:#ECE7DE;padding:clamp(14px,2vw,22px)}
+.viewer{position:relative;aspect-ratio:5/4;background:#ECE7DE;overflow:hidden}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.more{display:inline-block;margin-top:28px;font:500 15px var(--display);letter-spacing:.04em;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+
+/* wine row */
+.wine{margin-top:clamp(48px,7vw,80px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.wine h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}.wine p{font-size:18px;max-width:40em}
+.wine .g{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:22px}
+@media(min-width:860px){.wine .g{grid-template-columns:repeat(3,1fr)}}
+.wine .g img{width:100%;aspect-ratio:1/1;object-fit:cover}
+
+/* four-step flow */
+.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,24px);margin-top:clamp(36px,5vw,56px)}
+@media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
+.flow figure{margin:0}.flow .ph,.flow img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E6E1D8;border-radius:3px}
+.flow figcaption{font:400 15px/1.5 var(--sans);margin-top:12px;color:#38352D}
+.flow figcaption b{display:block;font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+
+/* editorial */
+.ed{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,28px);margin-top:36px;align-items:start}
+@media(min-width:860px){.ed{grid-template-columns:1fr 1fr 2fr}}
+.ed img{width:100%;box-shadow:0 10px 26px rgba(30,28,23,.18)}
+.ed .spread{grid-column:1/-1}@media(min-width:860px){.ed .spread{grid-column:auto}}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:clamp(14px,2.5vw,28px)}
+@media(min-width:860px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.grid4 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.napa{display:grid;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+@media(min-width:760px){.napa{grid-template-columns:1fr 1.1fr}}
+.napa .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px)}
+.napa img{width:100%;aspect-ratio:1024/1340;object-fit:cover;box-shadow:0 10px 26px rgba(30,28,23,.18)}
+.napa h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}.napa p{font-size:18px}
+.obj{font:400 17px/1.6 var(--sans);max-width:44em;margin-top:18px;color:#38352D}
+
+/* resume lists */
+.cols{display:grid;gap:clamp(28px,5vw,64px);margin-top:36px}
+@media(min-width:860px){.cols{grid-template-columns:1.4fr 1fr}}
+.job{padding:18px 0;border-bottom:1px solid var(--line)}
+.job h3{font-size:19px;font-weight:500}
+.job .when{font:400 13px var(--sans);color:var(--muted);margin:3px 0 8px}
+.job p{font:400 16px/1.55 var(--sans);margin:0}
+.side h3{font:500 12px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--goldtext);margin:18px 0 10px}
+.side ul{list-style:none;padding:0;margin:0;font:400 16px/1.55 var(--sans)}
+.side li{padding:7px 0;border-bottom:1px solid var(--line)}
+
+footer{padding:40px 0 80px;border-top:1px solid var(--line);font:400 14px/1.6 var(--sans);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:520px){body{font-size:18px}.wm{font-size:17px}.mast a.ct{padding:8px 10px;letter-spacing:.1em}}
+</style></head><body id="top">
+
+<header class="mast"><div class="wrap"><a class="wm" href="#top">David H. Collier<span>Photographer</span></a><a class="ct" href="mailto:dcollierphoto@gmail.com">Contact</a></div></header>
+
+<main>
+<div class="wrap">
+ <div class="open">
+  <div>
+   <h1>David H. Collier</h1>
+   <div class="rl">Commercial photographer and retoucher</div>
+   <p class="lead">Product, food and lifestyle photography for brands and publishers, taken from pre-production through final retouch. Twenty years of work for Wild Groves Olive Oil, Visit Napa Valley, Visit California and AAA's Via Magazine.</p>
+   <div class="contact">Auburn, California<br><a href="mailto:dcollierphoto@gmail.com">dcollierphoto@gmail.com</a> · <a href="tel:+15302178291">530-217-8291</a></div>
+   <div class="nums">
+    <div><b>20+</b><span>years of commercial and editorial work</span></div>
+    <div><b>25</b><span>years retouching, since 2001</span></div>
+    <div><b>10</b><span>years with one product client</span></div>
+    <div><b>14</b><span>years of magazine assignments</span></div>
+   </div>
+  </div>
+  <figure><img src="img/wild-groves-wildgroves-2026-07358.jpg" width="1333" height="2000" alt="Wild Groves olive oil product photograph"></figure>
+ </div>
+</div>
+
+<!-- RETOUCHING: replace each .ph placeholder with an <img> when the Napa cover files arrive (scout, mockup, on set, final) -->
+<section id="retouching"><div class="wrap">
+ <div class="kick">01 · Retouching</div>
+ <h2>The cover, finished before the shoot.</h2>
+ <p class="lead" style="margin-top:18px">For the latest Visit Napa Valley cover, I built the final image from scouting photographs first, retouching the scene and compositing in models so the team could approve the exact cover in advance. On the day, we photographed real talent to match it.</p>
+ <div class="ba reveal" id="ba" style="--x:50%" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+  <div class="layer ph after">Final cover<br>coming soon</div>
+  <div class="layer ph before">Mockup built from scouting images<br>coming soon</div>
+  <div class="bar"><div class="knob">↔</div></div>
+  <span class="tag l">Mockup</span><span class="tag r">Final</span>
+ </div>
+ <p class="cap" style="text-align:center">Drag the line to compare the pre-shoot mockup with the published cover.</p>
+ <div class="flow reveal">
+  <figure><div class="ph">Scouting photo</div><figcaption><b>1 · Scout</b>The location, light and angle, photographed weeks ahead.</figcaption></figure>
+  <figure><div class="ph">Mockup cover</div><figcaption><b>2 · Mockup</b>The cover built from scouting images, retouched, with models composited in.</figcaption></figure>
+  <figure><div class="ph">On set</div><figcaption><b>3 · Shoot</b>On set with art director Haines Wilkerson, matching the mockup with real talent.</figcaption></figure>
+  <figure><div class="ph">Final cover</div><figcaption><b>4 · Final</b>Selected, retouched and delivered for print.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="product"><div class="wrap">
+ <div class="kick">02 · Product and food</div>
+ <h2>Product photography for food and wine brands.</h2>
+ <p class="lead" style="margin-top:18px">Monthly studio and location shoots for Wild Groves Olive Oil: product, recipes, gift sets and the harvest. Each shoot delivers finished images for e-commerce, email, social and the printed catalog.</p>
+ <div class="grid3 reveal">
+  <img src="img/wild-groves-wildgroves-2026-06493.jpg" alt="Wild Groves product photograph" loading="lazy">
+  <img src="img/wild-groves-wildgroves2026-07286.jpg" alt="Overhead of two Wild Groves bottles surrounded by salad ingredients" loading="lazy">
+  <img src="img/wild-groves-wildgroves-2026-07414.jpg" alt="A blackberry margarita being shaken next to a Wild Groves vinegar bottle" loading="lazy">
+  <img src="img/wild-groves-olio-pour-plate.jpg" alt="A hand pouring Olio Nuovo olive oil into a white plate" loading="lazy">
+  <img src="img/wild-groves-wildgroveshoney-dsc01914.jpg" alt="A spoon lifting honey from a Wild Groves honey jar" loading="lazy">
+  <img src="img/wild-groves-cat-cover-2.jpg" alt="Wild Groves catalog cover" loading="lazy">
+ </div>
+ <div class="wine reveal">
+  <h3>Wine</h3>
+  <p>Bottle, pour and lifestyle photography for Domaine Carneros and Sequoia Grove Winery.</p>
+  <div class="g">
+   <img src="img/domaine-carneros-magnum-opening.jpg" alt="Opening a bottle of Domaine Carneros sparkling wine" loading="lazy" style="object-position:50% 70%">
+   <img src="img/sequoia-grove-reserve-bottle.jpg" alt="A Sequoia Grove reserve bottle with glasses" loading="lazy" style="object-position:50% 70%">
+   <img src="img/domaine-carneros-sparkling-pour.jpg" alt="A pour of Domaine Carneros sparkling wine with a cheese plate" loading="lazy">
+   <img src="img/sequoia-grove-pouring-cabernet.jpg" alt="Pouring Sequoia Grove Cabernet at the table" loading="lazy" style="object-position:45% 50%">
+   <img src="img/domaine-carneros-glass-in-the-sun.jpg" alt="A Domaine Carneros bottle and glass in the sun" loading="lazy" style="object-position:50% 65%">
+   <img src="img/sequoia-grove-wine-and-dinner.jpg" alt="A Sequoia Grove bottle and a plated dinner from above" loading="lazy" style="object-position:30% 50%">
+  </div>
+ </div>
+</div></section>
+
+<section id="packaging"><div class="wrap">
+ <div class="kick">03 · Labels and packaging</div>
+ <h2>Label and packaging design, proofed in 3D.</h2>
+ <div class="split reveal">
+  <div>
+   <div class="viewer"><iframe src="https://dcollierphoto.github.io/wild-groves-box/bottle/?embed&amp;spin&amp;v=5" title="Olio Nuovo bottle in 3D" loading="lazy"></iframe></div>
+   <h3 style="margin-top:20px">Olio Nuovo label</h3>
+   <p>A redesigned wraparound label built around a pen-and-ink olive tree. An interactive 3D bottle, made from studio photographs, let the client read every panel before it went to print. Drag to rotate.</p>
+  </div>
+  <div>
+   <div class="viewer"><iframe src="https://dcollierphoto.github.io/wild-groves-box/?embed" title="Gift box in 3D" loading="lazy"></iframe></div>
+   <h3 style="margin-top:20px">Three-bottle gift box</h3>
+   <p>Artwork laid out on the manufacturer's die line, then assembled as a 3D model so every side could be approved before the die was cut.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="editorial"><div class="wrap">
+ <div class="kick">04 · Editorial</div>
+ <h2>Fourteen years of magazine assignments.</h2>
+ <p class="lead" style="margin-top:18px">From 2006 to 2020 I shot travel features for AAA's Via Magazine: covers, feature openers and the images that carried each story, delivered on deadline from locations across the West.</p>
+ <div class="ed reveal">
+  <img src="img/via-via-magazine-cover-m-a-2020.jpg" alt="Via Magazine cover, The Magic of Monterey" loading="lazy">
+  <img src="img/via-via-magazine-cover-september-october-2020.jpg" alt="Via Magazine cover, Local Escapes" loading="lazy">
+  <img class="spread" src="img/via-via-magazine-feature-story-the-magic-of-monterey.jpg" alt="Via Magazine feature spread, The Magic of Monterey" loading="lazy">
+ </div>
+ <div class="grid4 reveal">
+  <img src="img/via-cow-girl-creamery-8819.jpg" alt="Wine, cheese and bread on a board by the water" loading="lazy">
+  <img src="img/via-san-francisco-0488.jpg" alt="Coit Tower and the San Francisco skyline at dusk" loading="lazy">
+  <img src="img/via-sonoma-coast-electric-car-road-trip-02258.jpg" alt="A red car on the Sonoma Coast highway" loading="lazy">
+  <img src="img/via-tomales-bay-7969.jpg" alt="Diners at picnic tables at Tomales Bay" loading="lazy">
+ </div>
+ <div class="napa reveal">
+  <div><h3>Visit Napa Valley covers</h3><p>Since 2022 I've shot the cover of the annual Visit Napa Valley visitor guide with Wanderlust Content Studio, five covers so far. For each one I scouted the location and handled the final retouching. The two most recent are shown here.</p></div>
+  <div class="pair"><img src="img/57e19c6940b6deb37f0e7c60d599ec50.jpg" alt="2025 Visit Napa Valley cover" loading="lazy"><img src="img/a7c81d39c653721351b547a56ca44879.jpg" alt="2026 Visit Napa Valley cover" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <div class="kick">05 · Experience</div>
+ <h2>Experience</h2>
+ <p class="obj">Twenty years of commercial and editorial work. My strength is everything that makes a shoot succeed before and after the camera: scouting, casting, planning the frame, and finishing the image.</p>
+ <div class="cols">
+  <div>
+   <div class="job"><h3>Wild Groves Olive Oil</h3><div class="when">Photographer and designer · about 10 years</div><p>Monthly product, food and recipe shoots planned with the brand's team, plus harvest and behind-the-scenes video. Redesigned the Olio Nuovo label, designed the gift box on the manufacturer's die line, built 3D previews for approval, and wrote and animated short explainer videos.</p></div>
+   <div class="job"><h3>Visit Napa Valley, with Wanderlust Content Studio</h3><div class="when">Cover and feature photographer · 2019 to present</div><p>Five visitor guide covers plus interior features. For each cover I scouted and chose the location, built a mockup of the finished cover before the shoot, led casting with the art director and client, and handled the final retouching.</p></div>
+   <div class="job"><h3>Visit California</h3><div class="when">Commercial photographer · 2016 to 2025</div><p>Ran full-production shoots across the state: five- and six-day productions with cast talent, a producer and crew, from location scouting through final delivery. The work built a large part of their image licensing library, used to promote California worldwide.</p></div>
+   <div class="job"><h3>Via Magazine (AAA)</h3><div class="when">Editorial photographer · 2006 to 2020</div><p>Travel features and covers across the West, with each story's images planned around the magazine's cover and layouts.</p></div>
+   <div class="job"><h3>David H. Collier Photography</h3><div class="when">Freelance photographer · Auburn, CA · 2004 to present</div><p>Also for Domaine Carneros, Sequoia Grove Winery, FreshPoint / SYSCO and Felt Bicycles.</p></div>
+  </div>
+  <div class="side">
+   <h3>What I do</h3>
+   <ul><li>Product and food photography</li><li>Retouching and compositing</li><li>Scouting, casting and pre-shoot mockups</li><li>Label and packaging design</li><li>Aerial photography, FAA Part 107</li></ul>
+   <h3>Tools</h3>
+   <ul><li>Adobe Photoshop and Lightroom, 26 years</li><li>Affinity Designer</li><li>Procreate</li><li>Blender and three.js for 3D product previews</li><li>Studio and location lighting</li></ul>
+   <h3>Education</h3>
+   <ul><li>BA, Professional Photography, Brooks Institute, 2003</li><li>Sierra College, Rocklin</li></ul>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="wm">David H. Collier<span>Photographer</span></span><span>Auburn, California · <a href="mailto:dcollierphoto@gmail.com">dcollierphoto@gmail.com</a></span></div></footer>
+
+<script>
+(function(){
+ const ba=document.getElementById('ba');let drag=false;
+ function set(cx){const r=ba.getBoundingClientRect();let p=Math.max(0,Math.min(100,(cx-r.left)/r.width*100));ba.style.setProperty('--x',p+'%');ba.setAttribute('aria-valuenow',Math.round(p));}
+ ba.addEventListener('pointerdown',e=>{drag=true;set(e.clientX);});
+ window.addEventListener('pointermove',e=>{if(drag)set(e.clientX);});
+ window.addEventListener('pointerup',()=>drag=false);
+ ba.addEventListener('keydown',e=>{const v=+ba.getAttribute('aria-valuenow');const n=e.key==='ArrowLeft'?v-5:e.key==='ArrowRight'?v+5:null;if(n===null)return;const r=ba.getBoundingClientRect();set(r.left+r.width*Math.max(0,Math.min(100,n))/100);e.preventDefault();});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body></html>
