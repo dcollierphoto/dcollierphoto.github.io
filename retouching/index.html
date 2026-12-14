@@ -1,179 +1,24 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Retouching samples · David H. Collier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><link rel="icon" href="/favicon.png"><title>Retouching & Compositing | David H. Collier</title>
 <style>
-:root{--paper:#F6F3EE;--ink:#1E1C17;--navy:#262F42;--gold:#C9A15E;--goldtext:#9A7737;--muted:#7A756C;--line:rgba(30,28,23,.12);--serif:Newsreader,Georgia,serif;--display:Jost,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
-.kick{font:500 12px/1.2 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--goldtext);margin:0 0 14px}
-h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;margin:0;color:var(--navy)}
-h2{font-size:clamp(30px,4vw,48px);line-height:1.08}
-section{padding:clamp(56px,9vw,112px) 0;border-top:1px solid var(--line)}
-p{margin:0 0 1em}
-.lead{font-size:clamp(19px,1.9vw,22px);max-width:36em}
-.cap{font:400 14px/1.45 var(--sans);color:var(--muted);margin-top:10px}
-
-/* top bar */
-.mast{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
-.lg{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mk{position:relative;display:grid;place-items:center;flex:none}.mk svg{position:absolute;inset:0;width:100%;height:100%}.mk b{position:relative;font-family:var(--display);font-weight:500;letter-spacing:.02em;line-height:1}
-.wm{display:flex;flex-direction:column;text-decoration:none;font:500 19px/1 var(--display);letter-spacing:-.01em;color:var(--navy)}
-.wm span{font:500 10px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--goldtext);margin-top:5px}
-.mast a.ct{font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid var(--navy);padding:9px 14px;white-space:nowrap}
-.mast a.ct:hover{background:var(--navy);color:var(--paper)}
-
-/* opening */
-.open{display:grid;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,96px)}
-@media(min-width:900px){.open{grid-template-columns:1.1fr .9fr}}
-.open h1{font-size:clamp(44px,7vw,92px);line-height:.95}
-.open .rl{font:500 15px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext);margin:16px 0 26px}
-.open figure{margin:0}.open figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
-.contact{font:400 15px/1.8 var(--sans);margin-top:26px}
-.contact a{text-decoration:none;border-bottom:1px solid var(--gold)}
-
-/* numbers row */
-.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-@media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
-.nums b{display:block;font:500 clamp(30px,3.4vw,42px)/1 var(--display);color:var(--navy)}
-.nums span{font:400 13px/1.35 var(--sans);color:var(--muted)}
-
-/* before / after */
-.ba{position:relative;aspect-ratio:4/5;max-width:760px;margin:36px auto 0;overflow:hidden;background:#D9D3C8;border-radius:4px;user-select:none;touch-action:pan-y;cursor:ew-resize}
-.ba>.layer{position:absolute;inset:0}
-.ba img{width:100%;height:100%;object-fit:cover}
-.ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
-.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.ba .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 16px var(--sans);color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.ba .tag{position:absolute;top:14px;font:600 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px}
-.ba .tag.l{left:14px}.ba .tag.r{right:14px}
-.ph{display:grid;place-items:center;text-align:center;font:500 15px/1.5 var(--sans);color:var(--muted);padding:24px}
-.ph.after{background:#CFC8BB}.ph.before{background:#E6E1D8}
-.steps{display:grid;gap:14px;margin-top:28px;font:400 16px/1.5 var(--sans)}
-@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps div{border-top:2px solid var(--gold);padding-top:12px}
-.steps b{display:block;font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
-
-/* image grids */
-.covers{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,28px);margin-top:36px}
-@media(min-width:800px){.covers{grid-template-columns:repeat(4,1fr)}}
-.covers img{width:100%;aspect-ratio:1024/1340;object-fit:cover;box-shadow:0 10px 26px rgba(30,28,23,.18)}
-.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:36px}
-@media(min-width:700px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.grid3 img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.split{display:grid;gap:clamp(24px,4vw,56px);align-items:start;margin-top:48px}
-@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
-.split h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
-.split p{font-size:18px}
-.tile{background:#ECE7DE;padding:clamp(14px,2vw,22px)}
-.viewer{position:relative;aspect-ratio:5/4;background:#ECE7DE;overflow:hidden}
-.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.more{display:inline-block;margin-top:28px;font:500 15px var(--display);letter-spacing:.04em;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
-
-/* wine row */
-.wine{margin-top:clamp(48px,7vw,80px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-.wine h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}.wine p{font-size:18px;max-width:40em}
-.wine .g{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:22px}
-@media(min-width:860px){.wine .g{grid-template-columns:repeat(3,1fr)}}
-.wine .g img{width:100%;aspect-ratio:1/1;object-fit:cover}
-
-/* locked section */
-.lock{max-width:560px;margin:36px auto 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;text-align:center}
-.lk-t{font:500 13px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
-.lk-s{font:400 16px/1.5 var(--sans);color:#5E594F;margin:0 0 18px}
-.lk-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.lock input{font:400 16px var(--sans);padding:12px 14px;border:1px solid #BDB6A8;border-radius:4px;min-width:0;flex:1 1 200px;max-width:280px}
-.lock button{font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:12px 22px;cursor:pointer;min-height:44px}
-.lk-e{font:400 14px var(--sans);color:#A33;margin:12px 0 0;min-height:1em}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ba img{display:block;pointer-events:none;-webkit-user-drag:none}
-.ba,.ba *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.dl{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;font:500 13px var(--display);letter-spacing:.14em;text-transform:uppercase}
-.dl:hover{background:var(--navy);color:var(--paper)}
-/* how I work */
-.ccc{display:grid;gap:clamp(22px,3vw,40px);margin-top:36px}
-@media(min-width:860px){.ccc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ccc>div{border-top:2px solid var(--gold);padding-top:16px}
-.ccc b{display:block;font:500 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
-.ccc p{font:400 17px/1.5 var(--serif);margin:8px 0 10px;color:#38352D}
-.ccc ul{list-style:none;padding:0;margin:0;font:400 15px/1.5 var(--sans);color:#38352D}
-.ccc li{padding:6px 0;border-bottom:1px solid var(--line)}
-.about{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
-@media(min-width:860px){.about{grid-template-columns:1.1fr 1fr}}
-.about figure{margin:0}.about img{width:100%;border-radius:4px}
-/* four-step flow */
-.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,24px);margin-top:clamp(36px,5vw,56px)}
-@media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
-.flow figure{margin:0}.flow .ph,.flow img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E6E1D8;border-radius:3px}
-.flow figcaption{font:400 15px/1.5 var(--sans);margin-top:12px;color:#38352D}
-.flow figcaption b{display:block;font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
-
-/* editorial */
-.ed{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.5vw,28px);margin-top:36px;align-items:start}
-@media(min-width:860px){.ed{grid-template-columns:1fr 1fr 2fr}}
-.ed img{width:100%;box-shadow:0 10px 26px rgba(30,28,23,.18)}
-.ed .spread{grid-column:1/-1}@media(min-width:860px){.ed .spread{grid-column:auto}}
-.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,18px);margin-top:clamp(14px,2.5vw,28px)}
-@media(min-width:860px){.grid4{grid-template-columns:repeat(4,1fr)}}
-.grid4 img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.napa{display:grid;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
-@media(min-width:760px){.napa{grid-template-columns:1fr 1.1fr}}
-.napa .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px)}
-.napa img{width:100%;aspect-ratio:1024/1340;object-fit:cover;box-shadow:0 10px 26px rgba(30,28,23,.18)}
-.napa h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}.napa p{font-size:18px}
-.obj{font:400 17px/1.6 var(--sans);max-width:44em;margin-top:18px;color:#38352D}
-
-/* resume lists */
-.cols{display:grid;gap:clamp(28px,5vw,64px);margin-top:36px}
-@media(min-width:860px){.cols{grid-template-columns:1.4fr 1fr}}
-.job{padding:18px 0;border-bottom:1px solid var(--line)}
-.job h3{font-size:19px;font-weight:500}
-.job .when{font:400 13px var(--sans);color:var(--muted);margin:3px 0 8px}
-.job p{font:400 16px/1.55 var(--sans);margin:0}
-.side h3{font:500 12px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--goldtext);margin:18px 0 10px}
-.side ul{list-style:none;padding:0;margin:0;font:400 16px/1.55 var(--sans)}
-.side li{padding:7px 0;border-bottom:1px solid var(--line)}
-
-footer{padding:40px 0 80px;border-top:1px solid var(--line);font:400 14px/1.6 var(--sans);color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-@media(max-width:520px){body{font-size:18px}.wm{font-size:17px}.mast a.ct{padding:8px 10px;letter-spacing:.1em}}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vw,18px);margin-top:28px}
-.pair figure{margin:0}.pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
-.pair figcaption{font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-top:10px}
-.back{font:500 14px var(--display);color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
-</style></head><body id="top">
-<header class="mast"><div class="wrap"><a class="lg" href="../" aria-label="David H. Collier, Photography and Design"><span class="mk" style="width:40px;height:40px"><svg aria-hidden="true" viewBox="0 0 104 104"><g fill="none" stroke="#C9A15E" stroke-width="5"><path d="M3 26V3h23"/><path d="M78 3h23v23"/><path d="M101 78v23H78"/><path d="M26 101H3V78"/></g></svg><b style="color:#262F42;font-size:13px">DHC</b></span><span class="wm">David H. Collier<span>Photography &amp; Design</span></span></a><a class="ct" href="mailto:dcollierphoto@gmail.com">Contact</a></div></header>
-<main>
-<div class="wrap" style="padding-top:clamp(40px,7vw,80px)">
- <div class="kick">Retouching samples</div>
- <h1 style="font-size:clamp(36px,5vw,60px);line-height:1.02">Before and after.</h1>
- <p class="lead" style="margin-top:18px">How a frame becomes a finished image. Each pair shows an earlier stage next to the published result.</p>
-</div>
-<section><div class="wrap">
- <h2>Visit Napa Valley, 2024 cover</h2>
- <p class="lead" style="margin-top:14px">The focus-stacked photo (several focus points blended into one sharp image), then the published cover with grass added under the table.</p>
- <div class="pair"><figure><img src="../img/napa-2024-focus-stack.jpg" alt="The focus-stacked table between the vineyard rows, with dry ground under it" loading="lazy"><figcaption>Focus-stacked photo</figcaption></figure><figure><img src="../img/napa-2024-cover.jpg" alt="The finished 2024 cover, with grass under the table" loading="lazy"><figcaption>Published cover</figcaption></figure></div>
- <p class="lead" style="margin-top:clamp(36px,5vw,56px)">Before the shoot: a scouting photo of the location, mocked up as a cover.</p>
- <div class="pair"><figure><img src="../img/napa-2024-scout-mockup.jpg" alt="A cover mockup made from a scouting photo of the empty vineyard rows" loading="lazy"><figcaption>Scouting mockup</figcaption></figure><figure><img src="../img/napa-2024-cover.jpg" alt="The finished 2024 cover with the table set in the vineyard" loading="lazy"><figcaption>Published cover</figcaption></figure></div>
-</div></section>
-<section><div class="wrap">
- <h2>Visit Napa Valley, 2026 cover</h2>
- <p class="lead" style="margin-top:14px">A mockup built before the shoot so the client could approve the idea, then the cover we shot to match it.</p>
- <div class="pair"><figure><img src="../img/napa-2026-mockup.jpg" alt="A cover mockup made before the shoot: a bicycle basket in the foreground and a train car set into the vineyard" loading="lazy"><figcaption>Pre-shoot mockup</figcaption></figure><figure><img src="../img/a7c81d39c653721351b547a56ca44879.jpg" alt="The finished 2026 cover: a woman with a bicycle and baskets, the Wine Train behind" loading="lazy"><figcaption>Published cover</figcaption></figure></div>
-</div></section>
-<section><div class="wrap">
- <p class="lead">More samples, including product retouching and the newest cover, are available on request: <a href="mailto:dcollierphoto@gmail.com">dcollierphoto@gmail.com</a></p>
- <p style="margin-top:24px"><a class="back" href="../">← Back to the full page</a></p>
-</div></section>
-</main>
-</body></html>
+@font-face{font-family:J;src:url(img/f1.ttf)}@font-face{font-family:P;src:url(img/f2.ttf)}@font-face{font-family:P;font-style:italic;src:url(img/f3.ttf)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#f6f5f1;color:#1b2636;font:19px/1.55 Georgia,serif}nav,footer,.row,.gallery,.duo{display:flex;align-items:center;justify-content:space-between;gap:4vw}nav,footer{padding:23px 5vw}nav{border-bottom:1px solid #1b263625}a{color:inherit;text-decoration:none}nav>a{font:24px P}small,nav div,button,.link,summary,figcaption{font:13px/1.45 J,sans-serif;letter-spacing:.12em;text-transform:uppercase}nav div a{margin-left:2.6vw}a:hover,summary:hover{color:#986b2b}small,em{color:#90652b}h1,h2,h3{font:normal clamp(42px,5.3vw,90px)/1.06 P,Georgia;letter-spacing:-.045em;margin:.32em 0 .48em}h2{font-size:clamp(38px,4.3vw,70px)}h3{font-size:32px}p{max-width:48ch}section,header{padding:6vw max(6vw,(100vw - 1420px)/2);border-bottom:1px solid #b9b5ab77}header.row{padding-block:3vw;min-height:calc(100svh - 78px)}.row>article{width:46%}header article p{font-size:clamp(19px,1.65vw,26px);max-width:35ch}.link,summary{display:inline-block;border-bottom:1px solid #a47b3e;padding:8px 0;cursor:pointer;margin:12px 0}summary{display:list-item;width:fit-content}figure{margin:0}img{display:block;width:100%}header figure{width:min(43vw,51vh);margin:auto}.pair{position:relative;isolation:isolate;overflow:hidden}.before,.rail,input{position:absolute;inset:0;height:100%;width:100%}.before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.rail{left:var(--x);width:2px;background:white;box-shadow:0 0 5px #0005}.rail b{position:absolute;top:50%;transform:translate(-50%,-50%);width:46px;text-align:center;background:#fffffff5;color:#1b2636;border-radius:50%;font:24px/46px Georgia;box-shadow:0 2px 8px #0003}input{opacity:0;cursor:ew-resize;margin:0;z-index:3;touch-action:pan-y}.pair:focus-within{outline:3px solid #b98534;outline-offset:3px}.pair small{position:absolute;bottom:10px;background:#111b;color:white;padding:5px 9px;font-size:10px;pointer-events:none}.pair small:first-of-type{left:10px}.pair small:last-of-type{right:10px}figcaption{font-size:11px;margin-top:12px;text-align:center}.dark,footer{background:#192635;color:#f6f5f1}.dark small,footer small,.dark em{color:#e7c699}.gallery{gap:1.5vw;align-items:start;margin-top:44px}.gallery button{padding:0 0 12px;border:none;border-bottom:2px solid transparent;background:none;color:inherit;cursor:pointer;flex:1}.gallery img{margin-bottom:14px}.gallery [aria-pressed=true],.gallery button:hover{border-color:#e7c699;color:#e7c699}.response{max-width:68ch;min-height:4em;font-size:22px}.duo{gap:12px;align-items:start}.duo figure{flex:1}.detail{width:51%}.pool{width:48%}.film{max-width:865px;margin:40px auto 0}.film button{border:0;background:none;color:inherit;padding:14px 0;cursor:pointer}.film button[aria-pressed=true]{color:#e7c699;border-bottom:1px solid}.film div{display:flex;justify-content:space-between}footer{padding-block:42px}footer a{font:26px P}
+@media(max-width:760px){nav{padding:16px 5vw}nav>a{font-size:19px}nav div{font-size:10px}nav div a:nth-child(-n+3){display:none}.row,footer{display:block}.row>article,.detail,.pool,header figure{width:100%}header.row,section{padding:40px 6vw;min-height:0}header figure,.detail,.pool{margin-top:25px}h1{font-size:12vw}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}button{font-size:11px}.response{font-size:18px}.film button{letter-spacing:.06em}footer a{display:block;margin-top:15px}body{font-size:17px}}
+</style>
+<nav id=top><a href="../">David H. Collier</a><div><a href="#wild">Wild Groves</a><!--NAPA-NAV <a href="#napa">Napa Valley</a> --><a href="#felt">Felt</a><a href="../#top">Contact ↗</a></div></nav>
+<header class=row><article><small>Retouching &amp; compositing &nbsp; / &nbsp; Since 2001</small><h1>Creating<br><em>believable</em><br>imagery.</h1><p>For 25 years I've been making photographs of things that never actually happened.</p><a class=link href="#wild">Explore the work &nbsp; ↓</a></article><figure><div class="pair" style="--x:34%"><img src="img/r01.jpg" alt="Wild Groves holiday spread on green marble"><img class="before" src="img/r02.jpg" alt="2022 catalog"><span class="rail"><b>‹ &nbsp; ›</b></span><input type="range" value="34" aria-label="Reveal 2022 catalog over 2026 final"><small>2022 catalog</small><small>2026 final</small></div><figcaption>Wild Groves &nbsp; · &nbsp; Drag to compare</figcaption></figure></header>
+<section class=dark id=wild><small>01 &nbsp; / &nbsp; Wild Groves &nbsp; · &nbsp; Holiday campaign</small><h2>Change the setting. <em>Keep the bottles.</em></h2><p>Four years after I shot this catalog photograph, I wanted to give the bottles a new setting. I tried four directions in OpenAI Playground. The more convincing the scene looked, the more closely I checked the camera angle.</p>
+<div class=gallery><button><img src="img/r03.jpg" alt="Baguettes and tree-shaped dish on wood">01 · Warm wood</button><button><img src="img/r04.jpg" alt="Bottles hovering over a stone counter">02 · Paneled backdrop</button><button aria-pressed=true><img src="img/r05.jpg" alt="Overhead composition with green marble">03 · Green marble</button><button><img src="img/r06.jpg" alt="Gold pedestal bowl and salt cellar">04 · Brass &amp; evergreen</button></div>
+<p class=response aria-live=polite></p></section>
+<section class=row><article><small>Wild Groves &nbsp; / &nbsp; Detail</small><h2>Two lines of<br><em>fine print.</em></h2><p>The reflection still crossed the orange badge. Even the name looked right. Just beneath it, the AI had turned two lines of copy into one broken line of type.</p><p>I replaced the label with the one from my photograph. If the lettering is sharper than the glass underneath, the whole thing looks pasted on.</p></article><div class="duo detail"><figure><img src="img/r07.jpg" alt="AI version with garbled type"><figcaption>AI concept</figcaption></figure><figure><img src="img/r08.jpg" alt="Corrected Kitchen Blend label with two lines of type"><figcaption>My correction</figcaption></figure></div></section>
+<!-- NAPA 2027: hidden until the December 14 reveal. To show it, delete this line and the matching line after the section.
+<section class=row id=napa><article><small>02 &nbsp; / &nbsp; Visit Napa Valley &nbsp; · &nbsp; 2027 cover</small><h2>The disappearing <em>walkway.</em></h2><p>I started with an empty pool deck at Auberge du Soleil. Using AI, I dressed a couple, seated them in the lounge chairs and added a waiter. The client could see the picture before shoot day.</p><p>On location we checked the live camera feed against the cover layout. In the final edit I removed the wooden walkway that cut across the scene, keeping enough deck to give the chairs and planters a believable place to stand.</p><details><summary>From scouting frame to shoot day</summary><div class=duo><figure><img src="img/r09.jpg" alt="Cover mockup"><figcaption>AI mockup</figcaption></figure><figure><img src="img/r10.jpg" alt="Camera and monitor by the pool"><figcaption>On location</figcaption></figure></div><p>Those ripples came from our art director, Haines, dipping a water bottle into the pool. I love the suggestion that someone else is there. Maybe it’s my foot dangling in the water. Maybe it’s my kid’s.</p></details></article><figure class=pool><div class="pair" style="-&#45;x:47%"><img src="img/r11.jpg" alt="Finished Visit Napa Valley cover"><img class="before" src="img/r12.jpg" alt="Walkway"><span class="rail"><b>‹ &nbsp; ›</b></span><input type="range" value="47" aria-label="Reveal Walkway over Final cover"><small>Walkway</small><small>Final cover</small></div><figcaption>Drag across the pool deck to compare</figcaption></figure></section>
+END NAPA 2027 -->
+<section class=dark id=felt><small>03 &nbsp; / &nbsp; Felt Bicycles &nbsp; · &nbsp; DVA Advertising &nbsp; · &nbsp; 2005</small><h2>How do you photograph <em>speed?</em></h2><div class=film><img id=ad src="img/r13.jpg" alt="Felt Bicycles mailbox advertisement"><div><button aria-pressed=true>01 · Mailbox</button><button>02 · Umbrella</button><button>03 · Switchback</button></div><p class=response aria-live=polite></p></div></section>
+<section class=row><article><small>Behind the work</small><h2>David H. Collier</h2><p>Commercial Photographer · Retouching Specialist · AI Imaging Expert</p><p>Brooks Institute of Photography graduate. 45 covers for AAA’s Via Magazine. Selected clients include Visit California, Visit Napa Valley and Domaine Carneros.</p></article><article><p>Long before generative AI, I was photographing individual elements, manipulating light, constructing environments and combining multiple exposures to create believable images for advertising campaigns and magazine covers.</p><details><summary>How I work today</summary><p>Today, artificial intelligence has become an integral part of my creative process.</p><p>I work across ChatGPT, Midjourney, Nano Banana, Photoroom, Claude and Photoshop. Each has its strengths, limitations and peculiarities. Knowing which tool to use, when to switch tools and when to finish something by hand has become a significant part of my work.</p><p>For a commercial product assignment, I might photograph the actual product in my studio, generate an environment in Midjourney, refine the lighting in ChatGPT, composite the elements in Photoroom and complete the final retouching in Photoshop.</p><p>The original photography preserves the product's identity, typography, texture and resolution. AI expands the creative possibilities. My experience determines how everything comes together.</p><p>The finished image still has to withstand the scrutiny of a creative director, satisfy the client and reproduce beautifully in print.</p><p>That's the standard by which I evaluate artificial intelligence every day.</p></details></article></section>
+<footer><small>Auburn, California &nbsp; / &nbsp; David H. Collier Photography</small><a href="../#top">Discuss a project ↗</a></footer>
+<script>
+document.querySelectorAll('input').forEach(r=>{function set(x){r.value=x;r.parentElement.style.setProperty('--x',r.value+'%')}r.oninput=()=>set(r.value);function move(e){let b=r.getBoundingClientRect();set((e.clientX-b.left)*100/b.width)}r.onpointerdown=e=>{r.setPointerCapture(e.pointerId);move(e)};r.onpointermove=e=>{if(r.hasPointerCapture(e.pointerId))move(e)}})
+function group(sel,copy,index,images){let parent=document.querySelector(sel),buttons=parent.querySelectorAll('button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));parent.querySelector('.response').textContent=copy[i];if(images){let im=document.querySelector('#ad');im.src=images[i];im.alt='Felt Bicycles ad · '+b.textContent}});buttons[index].click()}
+group('#wild',['The wood, baguettes and tree-shaped dish stayed too close to my original photograph.','The room looks convincing until you look at the bottles. What’s holding them up?','My choice. I’m looking straight down into the bowl of olives, just as I was looking down at the bottles when I photographed them.','Look at the pedestal under the olives and the side of the salt cellar. Both suggest a lower camera angle than the bottles.'],2)
+group('.film',['The mailbox was my first concept. It won me the job. You can barely see the rider, but the letters flying out of the boxes tell you how fast he’s going.','We used a leaf blower to push the umbrella and coat backward. I combined three or four photographs in Photoshop to make everything happen in the same instant.','The red streak has to follow the bend and narrow as the road recedes. Even at that speed, the rider has to stay on the pavement.'],0,['img/r14.jpg','img/r15.jpg','img/r16.jpg'])
+</script></html>
