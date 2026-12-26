@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daystill</title>
+<meta name="description" content="One portrait a day, turned into a time-lapse.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daystill">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}
+body{background:#101817;color:#f6f6eb;font:15px system-ui;margin:0}
+main{max-width:470px;margin:auto;padding:calc(17px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+header,nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font:italic 600 32px Georgia,serif;letter-spacing:-1.6px}
+header>span{display:flex;align-items:center;gap:9px}
+button,select,label,input{cursor:pointer;color:inherit;font:inherit}
+button,select,label{border:none;background:#25312e;padding:11px 15px;border-radius:30px}
+button:hover,label:hover{background:#394944}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #d5fa91;outline-offset:2px}
+svg.i{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pic{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.main{background:#d5fa91!important;color:#14221a;font-weight:650}
+.round{width:42px;height:42px;padding:0;display:grid;place-items:center;flex:none}
+b,small{color:#d5fa91;font:600 11px monospace;letter-spacing:1.3px}
+nav{margin:21px 0 12px}
+article{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 39%,#66837b,#334d48 56%,#1e322f);aspect-ratio:3/4;max-width:45svh;margin:auto}
+article>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+article video{transform:scaleX(-1)}
+article p{inset:auto 0 4%;height:auto;text-align:center;font-size:14px}
+#go{padding:14px 24px}
+section{margin:15px 0;font-size:13px}
+input{accent-color:#d5fa91}
+#slider{flex:1;min-width:0;width:0}
+@media(max-width:350px){#pct{display:none}}
+#snap{background:#d5fa91;border:4px solid #101817;outline:2px solid #d5fa91;width:68px;height:68px;padding:0}
+main>footer>*:first-child,main>footer>*:last-child{width:98px;flex-direction:column;gap:4px;border-radius:20px;padding:10px 0;font-size:13px}
+aside{text-align:center;color:#abbab4;font-size:12px;margin:22px auto;line-height:1.6}
+dialog{background:#172421;color:inherit;border:none;border-radius:24px;width:min(94%,440px);max-height:calc(100dvh - 24px);padding:22px}
+dialog::backdrop{background:#000b}
+dialog header{font-size:27px;margin-bottom:14px}
+dialog p{line-height:1.5}
+#content img,#content video,#content canvas{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#0c1312}
+.big{max-width:min(100%,52svh);margin:0 auto 14px}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tools>*{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;border-radius:16px;font-size:12px}
+#note{color:#abbab4;font-size:12px;margin:12px 0}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#grid button{padding:0;background:none;font-size:12px}
+#grid button span{display:block;padding:5px 0 3px}
+.date{border-radius:14px;font-size:16px;background:#25312e;border:none;padding:10px 12px;color-scheme:dark}
+#bar{height:8px;border-radius:8px;background:#25312e;overflow:hidden;margin:18px 0 8px}
+#bar i{display:block;height:100%;width:0;background:#d5fa91}
+#count{display:grid;place-items:center;font-size:80px;pointer-events:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M13 4H4v16h16v-9"/><path d="M4 16l4-4 4 4 2-2 6 5M18 2v6M15 5h6"/></symbol>
+<symbol id="i-journal" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="7" rx="1"/><rect x="13.5" y="4" width="6.5" height="7" rx="1"/><rect x="4" y="14" width="6.5" height="7" rx="1"/><rect x="13.5" y="14" width="6.5" height="7" rx="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></symbol>
+<symbol id="i-backup" viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v11h14V9M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v11h14V9M12 17.5v-6M9.5 14l2.5-2.5 2.5 2.5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v7M12 6.5v.1"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></symbol>
+<symbol id="i-overlay" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+</defs></svg>
+
+<main>
+<header><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#d5fa91" stroke-width="2"/><path d="M1.5 12a10.5 10.5 0 0 0 21 0z" fill="#d5fa91"/></svg>Daystill</span><button id="info" class="round" aria-label="About your photos"><svg class="i"><use href="#i-info"/></svg></button></header>
+<nav><span id="day"></span><b id="num"></b></nav>
+<article><video id="cam" muted playsinline autoplay hidden></video><img id="ghost" hidden alt="Previous portrait">
+<svg viewBox="0 0 300 400" fill="none" stroke="#e3fbc3" stroke-width="1.25" stroke-linecap="round">
+<path d="M24 56V26H54 M246 26H276V56 M24 344V374H54 M246 374H276V344"/>
+<g id="face" opacity=".65"><path d="M84 154C76 93 104 64 150 64S224 93 216 154C228 145 225 181 211 184Q207 210 177 232Q150 252 123 232Q93 210 89 184C75 181 72 145 84 154Z M115 226 Q118 263 92 271L49 287Q26 297 22 335M185 226Q182 263 208 271L251 287Q274 297 278 335"/>
+<path d="M104 137Q117 130 132 136M168 136Q183 130 196 137M150 157L145 178L154 179M136 199Q150 206 164 199"/></g>
+<path stroke-dasharray="3 6" opacity=".55" d="M35 152H265"/><g stroke-width="2"><path d="M113 152h12m-6 -6v12M175 152h12m-6 -6v12"/></g></svg>
+<p id="intro">Align your eyes with the marks<br><br><button id="go" class="main pic"><svg class="i"><use href="#i-camera"/></svg>Open camera</button></p><div id="count"></div></article>
+<section><svg class="i"><use href="#i-overlay"/></svg>Overlay <input id="slider" type="range" value="35" aria-label="Overlay opacity"><span id="pct">35%</span><svg class="i"><use href="#i-timer"/></svg><select id="timer" aria-label="Timer"><option value="0">Off</option><option value="3">3 sec</option><option value="5">5 sec</option></select></section>
+<footer><button id="import" class="pic"><svg class="i"><use href="#i-import"/></svg>Import</button><button id="snap" disabled aria-label="Take portrait"></button><button id="roll" class="pic"><svg class="i"><use href="#i-journal"/></svg>Journal</button></footer>
+<input id="file" type="file" accept="image/*" multiple hidden><input id="zip" type="file" accept=".zip,application/zip" hidden>
+<aside>One portrait a day · Stored only on this device<br>Open Journal to back up your photos.</aside>
+</main>
+
+<dialog id="modal"><header><button id="backBtn" class="round" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span id="title" style="flex:1"></span><button id="closeBtn" class="round" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></header><div id="content"></div></dialog>
+
+<script>
+/* ---------- Paid features ----------
+   Everything is free for now. To add a paywall later, make unlocked() return
+   false for a feature until the person has paid. This is the only place to change.
+   Backing up is left out on purpose: people should always be able to get their own photos. */
+const unlocked = feature => true   // features: 'video'
+
+const $ = s => document.querySelector(s)
+const icon = n => `<svg class="i"><use href="#i-${n}"/></svg>`
+const cam = $('#cam'), m = $('#modal'), box = $('#content'), snap = $('#snap'), slider = $('#slider'), ghost = $('#ghost')
+const W = 900, H = 1200
+let db, keys = [], stream, view = 0, urls = [], journalScroll = 0
+
+/* ---------- Dates ---------- */
+const iso = d => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+const today = () => iso(new Date)
+const pretty = (k, year = true) => new Date(k + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', ...(year && {year: 'numeric'})})
+
+/* ---------- Pop-up window. "view" goes up by one whenever the screen changes,
+   so slow work can tell that the person has moved on. ---------- */
+function reset() { view++; urls.forEach(u => URL.revokeObjectURL(u)); urls = [] }
+function show(title, html, back) {
+  reset(); $('#title').textContent = title; box.innerHTML = html
+  $('#backBtn').hidden = !back; $('#backBtn').onclick = back || null
+  if (!m.open) m.showModal()
+  m.scrollTop = 0
+  return view
+}
+const link = blob => { const u = URL.createObjectURL(blob); urls.push(u); return u }
+m.onclose = () => { reset(); box.innerHTML = ''; journalScroll = 0 }
+$('#closeBtn').onclick = () => m.close()
+
+/* ---------- Storage ---------- */
+function run(store, op, ...args) {
+  return new Promise((ok, no) => {
+    const tx = db.transaction(store, /^get/.test(op) ? 'readonly' : 'readwrite'), r = tx.objectStore(store)[op](...args)
+    tx.oncomplete = () => ok(r.result); tx.onabort = tx.onerror = () => no(tx.error)
+  })
+}
+const req = indexedDB.open('daystill', 2)
+req.onupgradeneeded = () => { for (const s of ['photos', 'thumbs']) if (!req.result.objectStoreNames.contains(s)) req.result.createObjectStore(s) }
+req.onsuccess = () => { db = req.result; db.onversionchange = () => db.close(); refresh() }
+req.onerror = () => alert('Storage unavailable. Try a regular browser window.')
+
+// The first version saved photos as text, so turn those into image files when read.
+function asBlob(v) {
+  if (typeof v !== 'string') return v
+  const s = atob(v.split(',')[1]), a = new Uint8Array(s.length)
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i)
+  return new Blob([a], {type: 'image/jpeg'})
+}
+const getPhoto = async k => asBlob(await run('photos', 'get', k))
+const jpeg = (c, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('no image')), 'image/jpeg', q))
+async function makeThumb(blob) {
+  const i = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = 240; c.height = 320
+  const r = Math.max(240 / i.width, 320 / i.height)
+  c.getContext('2d').drawImage(i, 120 - i.width * r / 2, 160 - i.height * r / 2, i.width * r, i.height * r); i.close()
+  return jpeg(c, .8)
+}
+async function savePhoto(k, blob) {
+  const t = await makeThumb(blob)
+  await new Promise((ok, no) => {
+    const tx = db.transaction(['photos', 'thumbs'], 'readwrite')
+    tx.objectStore('photos').put(blob, k); tx.objectStore('thumbs').put(t, k)
+    tx.oncomplete = ok; tx.onabort = () => no(tx.error)
+  })
+  setBackedUp(backedUp().filter(x => x !== k))
+  navigator.storage?.persist?.().catch(() => {})
+}
+async function deletePhoto(k) { await run('photos', 'delete', k); await run('thumbs', 'delete', k) }
+
+const backedUp = () => { try { return JSON.parse(localStorage.backedUp || '[]') } catch { return [] } }
+const setBackedUp = a => { try { localStorage.backedUp = JSON.stringify(a) } catch {} }
+
+/* ---------- Handing a file to the person ---------- */
+async function giveFile(blob, name) {
+  const f = new File([blob], name, {type: blob.type})
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files: [f]})) {
+    try { await navigator.share({files: [f]}); return true } catch (e) { if (e.name === 'AbortError') return false }
+  }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob)
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(u), 60000)
+  return true
+}
+
+/* ---------- Main screen ---------- */
+async function refresh() {
+  keys = await run('photos', 'getAllKeys')
+  $('#day').textContent = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'short', day: 'numeric'})
+  $('#num').textContent = keys.includes(today()) ? 'SAVED TODAY' : 'DAY ' + String(keys.length + 1).padStart(3, '0')
+  ghost.hidden = !keys.length; $('#face').style.display = keys.length ? 'none' : ''
+  if (keys.length) { const old = ghost.src; ghost.src = URL.createObjectURL(await getPhoto(keys.at(-1))); if (old) URL.revokeObjectURL(old) }
+  slider.oninput()
+}
+slider.oninput = () => { ghost.style.opacity = slider.value / 100; $('#face').style.opacity = slider.value / 60; $('#pct').textContent = slider.value + '%' }
+function stop() { stream?.getTracks().forEach(t => t.stop()); stream = null; cam.hidden = true; $('#intro').hidden = false; snap.disabled = true }
+document.onvisibilitychange = () => document.hidden ? stop() : db && refresh()
+$('#go').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1440}, height: {ideal: 1920}}})
+    cam.srcObject = stream; cam.hidden = false; await cam.play(); $('#intro').hidden = true; snap.disabled = false
+  } catch { stop(); alert('Camera unavailable. Allow camera access or use Import.') }
+}
+snap.onclick = async () => {
+  const s = stream; snap.disabled = true
+  const gone = () => m.open || stream !== s
+  for (let n = +$('#timer').value; n && !gone(); n--) { $('#count').textContent = n; await new Promise(r => setTimeout(r, 1000)) }
+  $('#count').textContent = ''
+  if (stream === s && s) snap.disabled = false
+  if (!gone()) review(cam, cam.videoWidth, cam.videoHeight, true, today())
+}
+$('#info').onclick = () => show('Your photos', `<p>Daystill keeps one portrait per day on this device. Nothing is uploaded.</p>
+<p><b>BACK UP</b><br>Clearing your browser's site data erases your photos. In Journal, tap Back up now and then to keep a copy somewhere safe. Restore brings them back.</p>
+<p><b>HOME SCREEN</b><br>On a phone, add Daystill to your Home Screen and always open it from there. On iPhone, the Home Screen app and Safari keep separate photos.</p>`)
+
+/* ---------- Check a photo before saving. Resolves when the person is done with it. ---------- */
+function review(src, w, h, flip, date, label) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H
+  const ctx = c.getContext('2d'), r = Math.max(W / w, H / h)
+  ctx.translate(W / 2, H / 2); if (flip) ctx.scale(-1, 1); ctx.drawImage(src, -w * r / 2, -h * r / 2, w * r, h * r)
+  return new Promise(done => {
+    show(label || 'Today', `<div class="big" id="shot"></div>
+      ${flip ? '' : `<section><span>Photo taken</span><input type="date" class="date" id="when" aria-label="Date taken" max="${today()}" value="${date}"></section>`}
+      <footer><button id="again" class="pic">${icon('close')}${flip ? 'Retake' : 'Skip'}</button><button id="save" class="main pic">${icon('check')}<span id="saveText"></span></button></footer>`)
+    $('#shot').append(c)
+    const when = $('#when'), pick = () => {
+      if (when) date = when.value
+      $('#save').disabled = !date || date > today()
+      $('#saveText').textContent = keys.includes(date) ? 'Replace ' + (date === today() ? 'today' : pretty(date, false)) : 'Save'
+    }
+    pick(); if (when) when.oninput = pick
+    m.addEventListener('close', () => done('closed'), {once: true})
+    $('#again').onclick = () => { done('skip'); if (flip) m.close() }
+    $('#save').onclick = async () => {
+      $('#save').disabled = true
+      try { await savePhoto(date, await jpeg(c, .91)); if (flip) stop(); await refresh(); done('saved'); if (flip) m.close() }
+      catch { alert('Could not save. Check available storage.'); $('#save').disabled = false }
+    }
+  })
+}
+
+/* ---------- Import: reads the date the camera wrote inside a JPEG ---------- */
+async function dateTaken(file) {
+  try {
+    const d = new DataView(await file.slice(0, 262144).arrayBuffer())
+    if (d.getUint16(0) !== 0xFFD8) return null
+    for (let p = 2; p + 10 < d.byteLength;) {
+      const mark = d.getUint16(p), len = d.getUint16(p + 2)
+      if (mark === 0xFFE1 && d.getUint32(p + 4) === 0x45786966) {
+        const t = p + 10, le = d.getUint16(t) === 0x4949, u16 = o => d.getUint16(t + o, le), u32 = o => d.getUint32(t + o, le)
+        const find = (dir, tag) => { for (let i = 0, n = u16(dir); i < n; i++) if (u16(dir + 2 + i * 12) === tag) return u32(dir + 10 + i * 12) }
+        const first = u32(4), sub = find(first, 0x8769), at = (sub && find(sub, 0x9003)) || find(first, 0x0132)
+        let s = ''; for (let i = 0; at && i < 10; i++) s += String.fromCharCode(d.getUint8(t + at + i))
+        s = s.replace(/:/g, '-')
+        return /^(19|20)\d\d-[01]\d-[0-3]\d$/.test(s) && s <= today() ? s : null
+      }
+      if ((mark & 0xFF00) !== 0xFF00 || mark === 0xFFDA) return null
+      p += 2 + len
+    }
+  } catch {}
+  return null
+}
+$('#import').onclick = () => $('#file').click()
+$('#file').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''
+  let bad = 0
+  for (const [n, f] of files.entries()) {
+    let i; try { i = await createImageBitmap(f) } catch { bad++; continue }
+    const date = await dateTaken(f) || iso(new Date(Math.min(f.lastModified || Date.now(), Date.now())))
+    const result = await review(i, i.width, i.height, false, date, files.length > 1 ? `Photo ${n + 1} of ${files.length}` : 'Import')
+    i.close(); if (result === 'closed') break
+  }
+  if (m.open) m.close()
+  if (bad) alert(bad === 1 ? 'One photo could not be opened. Try a JPEG or PNG.' : bad + ' photos could not be opened. Try JPEG or PNG.')
+}
+
+/* ---------- Journal ---------- */
+$('#roll').onclick = () => { journalScroll = 0; journal() }
+async function journal() {
+  const none = !keys.length, saved = backedUp(), waiting = keys.filter(k => !saved.includes(k)).length
+  const mine = show('Journal', `<div id="tools">
+    <button id="play" ${none ? 'disabled' : ''}>${icon('play')}Play</button>
+    <button id="film" ${none ? 'disabled' : ''}>${icon('video')}Make video</button>
+    <button id="backup" ${none ? 'disabled' : ''}>${icon('backup')}Back up</button>
+    <button id="restore">${icon('restore')}Restore</button></div>
+    <p id="note">${none ? 'Save your first portrait to start your time-lapse.' : waiting ? `${waiting} ${waiting === 1 ? 'photo is' : 'photos are'} not backed up yet.` : 'All photos are backed up.'}</p><div id="grid"></div>`)
+  $('#play').onclick = player; $('#film').onclick = film; $('#backup').onclick = backup; $('#restore').onclick = () => $('#zip').click()
+  if (none) return
+  const grid = $('#grid'), names = await run('thumbs', 'getAllKeys'), pics = await run('thumbs', 'getAll')
+  if (view !== mine) return
+  const thumbs = new Map(names.map((k, i) => [k, pics[i]])), missing = []
+  for (const k of keys.toReversed()) {
+    const b = document.createElement('button'), i = document.createElement('img'), t = document.createElement('span')
+    i.alt = ''; t.textContent = pretty(k, k.slice(0, 4) !== today().slice(0, 4))
+    if (thumbs.has(k)) i.src = link(thumbs.get(k)); else missing.push([k, i])
+    b.append(i, t); b.onclick = () => { journalScroll = m.scrollTop; portrait(k) }; grid.append(b)
+  }
+  m.scrollTop = journalScroll
+  for (const [k, i] of missing) {   // photos saved by the first version have no small preview yet
+    try { const t = await makeThumb(await getPhoto(k)); await run('thumbs', 'put', t, k); if (view !== mine) return; i.src = link(t) } catch {}
+  }
+}
+async function portrait(k) {
+  const blob = await getPhoto(k)
+  show(pretty(k), `<div class="big"><img src="" alt="Portrait from ${pretty(k)}"></div><footer><button id="del" class="pic">${icon('trash')}Delete</button><button id="get" class="main pic">${icon('save')}Save photo</button></footer>`, journal)
+  box.querySelector('img').src = link(blob)
+  $('#get').onclick = () => giveFile(blob, `Daystill-${k}.jpg`)
+  $('#del').onclick = async () => { if (confirm('Delete this portrait?')) { await deletePhoto(k); await refresh(); journal() } }
+}
+
+/* ---------- Drawing one day, used by Play and Make video ---------- */
+async function drawDay(ctx, k, dates) {
+  const i = await createImageBitmap(await getPhoto(k)); ctx.drawImage(i, 0, 0, W, H); i.close()
+  if (!dates) return
+  ctx.save(); ctx.font = 'italic 600 44px Georgia,serif'; ctx.fillStyle = '#fff'; ctx.shadowColor = '#000b'; ctx.shadowBlur = 14
+  ctx.fillText(pretty(k), 44, H - 48); ctx.restore()
+}
+const speeds = `<select id="speed" aria-label="Speed"><option value="2">Slow</option><option value="5" selected>Medium</option><option value="10">Fast</option></select>`
+
+function player() {
+  const mine = show('Time-lapse', `<div class="big"><canvas width="${W}" height="${H}"></canvas></div><footer><span id="date"></span>${speeds}<button id="pause" class="pic">${icon('pause')}Pause</button></footer>`, journal)
+  const ctx = box.querySelector('canvas').getContext('2d'), list = [...keys]
+  let on = true, i = 0
+  $('#pause').onclick = e => { on = !on; e.currentTarget.innerHTML = on ? icon('pause') + 'Pause' : icon('play') + 'Play'; if (on) next() }
+  let busy = false
+  async function next() {
+    if (busy) return
+    busy = true
+    while (on && view === mine) {
+      const t = performance.now(), k = list[i]
+      await drawDay(ctx, k); if (view !== mine) return
+      $('#date').textContent = pretty(k); i = (i + 1) % list.length
+      await new Promise(r => setTimeout(r, Math.max(0, 1000 / $('#speed').value - (performance.now() - t))))
+    }
+    busy = false
+  }
+  next()
+}
+
+/* ---------- Make video: an MP4 at 30 frames a second ---------- */
+function film() {
+  if (!unlocked('video')) return show('Make video', '<p>Making videos is part of Daystill Plus.</p>', journal)
+  show('Make video', `<div class="big" style="max-width:32svh"><img alt="Latest portrait"></div>
+    <section><span>Speed</span>${speeds}</section>
+    <section><span>Show the date on each photo</span><input id="dates" type="checkbox" checked style="width:24px;height:24px" aria-label="Show dates"></section>
+    <p id="note"></p><footer><span></span><button id="make" class="main pic">${icon('video')}Make video</button></footer>`, journal)
+  getPhoto(keys.at(-1)).then(b => { const i = box.querySelector('img'); if (i) i.src = link(b) })
+  const len = () => $('#note').textContent = `${keys.length} ${keys.length === 1 ? 'photo' : 'photos'}, about ${Math.round(keys.length / $('#speed').value + 1)} seconds long.`
+  len(); $('#speed').onchange = len
+  $('#make').onclick = () => makeVideo(+$('#speed').value, $('#dates').checked)
+}
+function loadMuxer() {
+  return window.Mp4Muxer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/mp4-muxer.js'; s.onload = ok; s.onerror = no; document.head.append(s) })
+}
+const progress = (title, text) => show(title, `<div id="bar"><i></i></div><p id="note">${text}</p>`, journal)
+const setBar = f => { const b = $('#bar i'); if (b) b.style.width = f * 100 + '%' }
+
+async function makeVideo(perSecond, dates) {
+  const list = [...keys], mine = progress('Making your video', 'Keep Daystill open until this finishes.')
+  let enc
+  try {
+    const config = {codec: 'avc1.640028', width: W, height: H, bitrate: 8e6, framerate: 30}
+    if (!window.VideoEncoder || !(await VideoEncoder.isConfigSupported(config)).supported) {
+      if (view === mine) show('Make video', '<p>This browser can’t make videos. Try the newest Safari or Chrome.</p>', journal)
+      return
+    }
+    await loadMuxer()
+    const muxer = new Mp4Muxer.Muxer({target: new Mp4Muxer.ArrayBufferTarget(), video: {codec: 'avc', width: W, height: H, frameRate: 30}, fastStart: 'in-memory'})
+    let failed
+    enc = new VideoEncoder({output: (c, meta) => muxer.addVideoChunk(c, meta), error: e => failed = e}); enc.configure(config)
+    const c = document.createElement('canvas'); c.width = W; c.height = H
+    const ctx = c.getContext('2d', {alpha: false}), hold = 30 / perSecond
+    let n = 0
+    for (const [i, k] of list.entries()) {
+      await drawDay(ctx, k, dates)
+      const times = hold + (i === list.length - 1 ? 30 : 0)   // rest on the last photo for a second
+      for (let j = 0; j < times; j++, n++) {
+        const f = new VideoFrame(c, {timestamp: Math.round(n * 1e6 / 30), duration: Math.round(1e6 / 30)})
+        enc.encode(f, {keyFrame: n % 60 === 0}); f.close()
+      }
+      while (enc.encodeQueueSize > 20 && !failed) await new Promise(r => setTimeout(r, 5))
+      if (failed) throw failed
+      if (view !== mine) { enc.close(); return }
+      setBar((i + 1) / list.length)
+    }
+    await enc.flush(); enc.close(); if (failed) throw failed
+    muxer.finalize(); if (view !== mine) return
+    const blob = new Blob([muxer.target.buffer], {type: 'video/mp4'})
+    show('Your video', `<div class="big"><video controls autoplay muted loop playsinline></video></div><footer><span></span><button id="get" class="main pic">${icon('save')}Save video</button></footer>`, journal)
+    box.querySelector('video').src = link(blob)
+    $('#get').onclick = () => giveFile(blob, `Daystill-${today()}.mp4`)
+  } catch (e) {
+    console.error(e); if (enc && enc.state !== 'closed') enc.close()
+    if (view === mine) show('Make video', '<p>The video could not be made. Your photos are fine. Try again, or try another browser.</p>', journal)
+  }
+}
+
+/* ---------- Back up: every photo in one ordinary zip file ---------- */
+const crcTable = Uint32Array.from({length: 256}, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n })
+function crc32(a) { let c = -1; for (let i = 0; i < a.length; i++) c = crcTable[(c ^ a[i]) & 255] ^ c >>> 8; return (c ^ -1) >>> 0 }
+
+async function backup() {
+  const list = [...keys], mine = progress('Backing up', 'Putting your photos in one file.')
+  try {
+    const parts = [], dir = []; let at = 0, dirSize = 0
+    for (const [i, k] of list.entries()) {
+      const blob = await getPhoto(k), crc = crc32(new Uint8Array(await blob.arrayBuffer()))
+      if (view !== mine) return
+      const name = new TextEncoder().encode(`Daystill/Daystill-${k}.jpg`), [y, mo, d] = k.split('-').map(Number), day = Math.max(0, y - 1980) << 9 | mo << 5 | d
+      const common = v => { v.setUint16(0, 20, true); v.setUint32(6, day << 16 | 12 << 11, true); v.setUint32(10, crc, true); v.setUint32(14, blob.size, true); v.setUint32(18, blob.size, true); v.setUint16(22, name.length, true) }
+      const local = new Uint8Array(30), lv = new DataView(local.buffer); lv.setUint32(0, 0x04034b50, true); common(new DataView(local.buffer, 4))
+      const cen = new Uint8Array(46), cv = new DataView(cen.buffer); cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); common(new DataView(cen.buffer, 6)); cv.setUint32(42, at, true)
+      parts.push(local, name, blob); dir.push(cen, name)
+      at += 30 + name.length + blob.size; dirSize += 46 + name.length
+      setBar((i + 1) / list.length)
+    }
+    const end = new Uint8Array(22), ev = new DataView(end.buffer)
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, list.length, true); ev.setUint16(10, list.length, true); ev.setUint32(12, dirSize, true); ev.setUint32(16, at, true)
+    const zip = new Blob([...parts, ...dir, end], {type: 'application/zip'})
+    show('Backup ready', `<p>${list.length} ${list.length === 1 ? 'photo' : 'photos'}, ${(zip.size / 1e6).toFixed(1)} MB. Save it somewhere other than this device if you can, like iCloud or Google Drive.</p><footer><span></span><button id="get" class="main pic">${icon('save')}Save backup</button></footer>`, journal)
+    $('#get').onclick = async () => { if (await giveFile(zip, `Daystill-backup-${today()}.zip`)) { setBackedUp(list); journal() } }
+  } catch (e) { console.error(e); if (view === mine) show('Back up', '<p>The backup could not be made. Your photos are still here. Please try again.</p>', journal) }
+}
+
+/* ---------- Restore: adds missing days, never replaces a photo already here ---------- */
+async function readZip(file) {
+  const tail = file.slice(Math.max(0, file.size - 65557)), t = new DataView(await tail.arrayBuffer())
+  let e = t.byteLength - 22; while (e >= 0 && t.getUint32(e, true) !== 0x06054b50) e--
+  if (e < 0) throw Error('not a zip')
+  const n = t.getUint16(e + 10, true), start = t.getUint32(e + 16, true), d = new DataView(await file.slice(start, start + t.getUint32(e + 12, true)).arrayBuffer()), out = []
+  for (let i = 0, p = 0; i < n; i++) {
+    const len = d.getUint16(p + 28, true), name = new TextDecoder().decode(new Uint8Array(d.buffer, p + 46, len))
+    out.push({name, method: d.getUint16(p + 10, true), size: d.getUint32(p + 20, true), at: d.getUint32(p + 42, true)})
+    p += 46 + len + d.getUint16(p + 30, true) + d.getUint16(p + 32, true)
+  }
+  return out
+}
+async function unzipOne(file, x) {
+  const h = new DataView(await file.slice(x.at, x.at + 30).arrayBuffer()), s = x.at + 30 + h.getUint16(26, true) + h.getUint16(28, true), raw = file.slice(s, s + x.size)
+  if (x.method === 0) return new Blob([await raw.arrayBuffer()], {type: 'image/jpeg'})
+  if (x.method !== 8) throw Error('unknown zip type')
+  return new Blob([await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()], {type: 'image/jpeg'})
+}
+$('#zip').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return
+  const mine = progress('Restoring', 'Bringing your photos back.')
+  let added = 0, had = 0, bad = 0, found = []
+  try { found = (await readZip(file)).filter(x => !x.name.startsWith('__MACOSX')).map(x => ({...x, k: x.name.match(/Daystill-(\d{4}-\d\d-\d\d)\.jpe?g$/i)?.[1]})).filter(x => x.k) } catch {}
+  const here = new Set(keys), fromFile = []
+  for (const [i, x] of found.entries()) {
+    if (view !== mine) break
+    if (here.has(x.k)) had++
+    else try { await savePhoto(x.k, await unzipOne(file, x)); here.add(x.k); fromFile.push(x.k); added++ } catch { bad++ }
+    setBar((i + 1) / found.length)
+  }
+  setBackedUp([...new Set([...backedUp(), ...fromFile])])
+  await refresh(); if (view !== mine) return
+  show('Restore', `<p>${!found.length ? 'That file is not a Daystill backup.' : `Added ${added} ${added === 1 ? 'photo' : 'photos'}.${had ? ` ${had} ${had === 1 ? 'day was' : 'days were'} already here and left alone.` : ''}${bad ? ` ${bad} could not be read.` : ''}`}</p>`, journal)
+}
+</script>
+</body>
+</html>
