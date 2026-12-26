@@ -58,6 +58,8 @@ dialog p{line-height:1.5}
 .date{border-radius:14px;font-size:16px;background:#25312e;border:none;padding:10px 12px;color-scheme:dark}
 #bar{height:8px;border-radius:8px;background:#25312e;overflow:hidden;margin:18px 0 8px}
 #bar i{display:block;height:100%;width:0;background:#d5fa91}
+#sizes{inset:auto 12px 12px;width:auto;height:auto;display:flex;justify-content:space-between}
+#sizes button{background:#101817b3}
 #count{display:grid;place-items:center;font-size:80px;pointer-events:none}
 [hidden]{display:none!important}
 </style>
@@ -79,6 +81,8 @@ dialog p{line-height:1.5}
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v7M12 6.5v.1"/></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></symbol>
+<symbol id="i-small" viewBox="0 0 24 24"><ellipse cx="9" cy="13" rx="4" ry="5"/><path d="M16 8h6"/></symbol>
+<symbol id="i-big" viewBox="0 0 24 24"><ellipse cx="9" cy="13" rx="6.5" ry="8"/><path d="M17.5 7h5M20 4.5v5"/></symbol>
 <symbol id="i-overlay" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
 </defs></svg>
 
@@ -88,9 +92,10 @@ dialog p{line-height:1.5}
 <article><video id="cam" muted playsinline autoplay hidden></video><img id="ghost" hidden alt="Previous portrait">
 <svg viewBox="0 0 300 400" fill="none" stroke="#e3fbc3" stroke-width="1.25" stroke-linecap="round">
 <path d="M24 56V26H54 M246 26H276V56 M24 344V374H54 M246 374H276V344"/>
-<g id="face" opacity=".65"><path d="M84 154C76 93 104 64 150 64S224 93 216 154C228 145 225 181 211 184Q207 210 177 232Q150 252 123 232Q93 210 89 184C75 181 72 145 84 154Z M115 226 Q118 263 92 271L49 287Q26 297 22 335M185 226Q182 263 208 271L251 287Q274 297 278 335"/>
+<g id="guide"><g id="face" opacity=".65"><path d="M84 154C76 93 104 64 150 64S224 93 216 154C228 145 225 181 211 184Q207 210 177 232Q150 252 123 232Q93 210 89 184C75 181 72 145 84 154Z M115 226 Q118 263 92 271L49 287Q26 297 22 335M185 226Q182 263 208 271L251 287Q274 297 278 335"/>
 <path d="M104 137Q117 130 132 136M168 136Q183 130 196 137M150 157L145 178L154 179M136 199Q150 206 164 199"/></g>
-<path stroke-dasharray="3 6" opacity=".55" d="M35 152H265"/><g stroke-width="2"><path d="M113 152h12m-6 -6v12M175 152h12m-6 -6v12"/></g></svg>
+<g stroke-width="2"><path d="M113 152h12m-6 -6v12M175 152h12m-6 -6v12"/></g></g><path stroke-dasharray="3 6" opacity=".55" d="M35 152H265"/></svg>
+<div id="sizes" hidden><button id="smaller" class="round" aria-label="Smaller face guide"><svg class="i"><use href="#i-small"/></svg></button><button id="bigger" class="round" aria-label="Bigger face guide"><svg class="i"><use href="#i-big"/></svg></button></div>
 <p id="intro">Align your eyes with the marks<br><br><button id="go" class="main pic"><svg class="i"><use href="#i-camera"/></svg>Open camera</button></p><div id="count"></div></article>
 <section><svg class="i"><use href="#i-overlay"/></svg>Overlay <input id="slider" type="range" value="35" aria-label="Overlay opacity"><span id="pct">35%</span><svg class="i"><use href="#i-timer"/></svg><select id="timer" aria-label="Timer"><option value="0">Off</option><option value="3">3 sec</option><option value="5">5 sec</option></select></section>
 <footer><button id="import" class="pic"><svg class="i"><use href="#i-import"/></svg>Import</button><button id="snap" disabled aria-label="Take portrait"></button><button id="roll" class="pic"><svg class="i"><use href="#i-journal"/></svg>Journal</button></footer>
@@ -196,12 +201,34 @@ async function refresh() {
   slider.oninput()
 }
 slider.oninput = () => { ghost.style.opacity = slider.value / 100; $('#face').style.opacity = slider.value / 60; $('#pct').textContent = slider.value + '%' }
-function stop() { stream?.getTracks().forEach(t => t.stop()); stream = null; cam.hidden = true; $('#intro').hidden = false; snap.disabled = true }
+// How big the face guide is. It shrinks and grows around the eye line, and the size is remembered.
+let size = 0.8
+try { size = +localStorage.guideSize || size } catch {}
+function resize(by) {
+  size = Math.min(1.2, Math.max(0.5, Math.round((size + by) * 10) / 10))
+  $('#guide').setAttribute('transform', `translate(150 152) scale(${size}) translate(-150 -152)`)
+  $('#smaller').disabled = size <= 0.5; $('#bigger').disabled = size >= 1.2
+  if (by) try { localStorage.guideSize = size } catch {}
+}
+$('#smaller').onclick = () => resize(-0.1); $('#bigger').onclick = () => resize(0.1); resize(0)
+
+// Phones name the camera's size sideways. Asked the wrong way round, some send a wide, short
+// picture, which then gets zoomed in to fill our tall frame. So on a phone held upright,
+// check that the picture is tall, and if not, ask the other way round.
+async function openCamera() {
+  const ask = (w, h) => navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: w}, height: {ideal: h}, resizeMode: {ideal: 'none'}}})
+  const start = async s => { stream = s; cam.srcObject = s; cam.hidden = false; await cam.play() }
+  await start(await ask(1920, 1440))
+  if (matchMedia('(pointer:coarse) and (orientation:portrait)').matches && cam.videoWidth > cam.videoHeight) {
+    stream.getTracks().forEach(t => t.stop())
+    await start(await ask(1440, 1920))
+  }
+}
+function stop() { stream?.getTracks().forEach(t => t.stop()); stream = null; cam.hidden = true; $('#sizes').hidden = true; $('#intro').hidden = false; snap.disabled = true }
 document.onvisibilitychange = () => document.hidden ? stop() : db && refresh()
 $('#go').onclick = async () => {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1440}, height: {ideal: 1920}}})
-    cam.srcObject = stream; cam.hidden = false; await cam.play(); $('#intro').hidden = true; snap.disabled = false
+    await openCamera(); $('#intro').hidden = true; $('#sizes').hidden = false; snap.disabled = false
   } catch { stop(); alert('Camera unavailable. Allow camera access or use Import.') }
 }
 snap.onclick = async () => {
